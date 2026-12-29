@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F9F8F4">
+    <script>
+      const shared = new URLSearchParams(location.search).get('view') === 'shared'
+      window.atlasDatasetRequest = {
+        shared,
+        response: fetch('./api/dataset' + (shared ? '?view=shared' : '')).catch(() => undefined),
+      }
+    </script>
+    <style>
+      body { margin: 0; background: #f9f8f4; }
+      #root > .load-state { height: 100dvh; display: grid; place-items: center; color: #6b6860; font: 16px system-ui, sans-serif; }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..500&amp;display=swap">
+    <link rel="icon" href="./family-icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="./app.webmanifest" crossorigin="use-credentials">
+    <title>Family Atlas · An archive in progress</title>
+    <script type="module" crossorigin src="/family-atlas-public/assets/index-Bknadtrk.js"></script>
+    <link rel="stylesheet" crossorigin href="/family-atlas-public/assets/index-suXqhDgx.css">
+  </head>
+  <body>
+    <div id="root"><div class="load-state"><p role="status">Loading the family tree…</p></div></div>
+  </body>
+</html>
